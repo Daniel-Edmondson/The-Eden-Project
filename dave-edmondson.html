@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dad — The Eden Project</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap');
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --deep:#0a0d14;--gold:#c9a84c;--gold-s:#d4b96a;
+    --cream:#f5f0e8;--cream-d:rgba(245,240,232,0.75);
+    --cream-f:rgba(245,240,232,0.25);
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--deep);color:var(--cream);font-family:'Cormorant Garamond',Georgia,serif;overflow-x:hidden;line-height:1.7}
+
+  .s{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:5rem 2rem;position:relative}
+  .s-short{min-height:60vh}
+  .s-inner{max-width:680px;width:100%}
+  .center{text-align:center}
+
+  .mega{font-size:clamp(2.4rem,6vw,3.8rem);font-weight:300;line-height:1.2;letter-spacing:-0.03em}
+  .lg{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:300;line-height:1.35;letter-spacing:-0.02em}
+  .md{font-size:clamp(1.25rem,2.8vw,1.4rem);font-weight:300;color:var(--cream-d);line-height:1.95}
+  .sm{font-size:clamp(1.12rem,2.4vw,1.2rem);font-weight:300;color:var(--cream-d);line-height:1.95}
+  em{color:var(--gold);font-style:italic}
+  strong{color:var(--cream);font-weight:500}
+  .gold{color:var(--gold)}
+  .lbl{font-family:'Inter',sans-serif;font-size:0.72rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold-s);margin-bottom:1.2rem}
+  .sp{margin-top:1.6rem}
+  .sp-lg{margin-top:3rem}
+  .divider{width:50px;height:1px;background:var(--gold);opacity:0.35;margin:2.5rem auto}
+
+  .f{opacity:0;transform:translateY(45px);transition:opacity 1.3s cubic-bezier(0.16,1,0.3,1),transform 1.3s cubic-bezier(0.16,1,0.3,1)}
+  .f.v{opacity:1;transform:translateY(0)}
+  .fd1{transition-delay:.12s}.fd2{transition-delay:.24s}.fd3{transition-delay:.36s}.fd4{transition-delay:.48s}
+
+  .gold-card{
+    background:rgba(201,168,76,0.04);border:1px solid rgba(201,168,76,0.12);
+    border-radius:12px;padding:2.5rem;position:relative;overflow:hidden;margin-top:1.5rem;
+  }
+  .gold-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(to bottom,var(--gold),transparent)}
+
+  .card{
+    background:rgba(245,240,232,0.02);border:1px solid rgba(245,240,232,0.06);
+    border-radius:12px;padding:2rem;margin-top:1rem;transition:border-color 0.4s,background 0.4s;
+  }
+  .card:hover{border-color:rgba(201,168,76,0.2);background:rgba(201,168,76,0.025)}
+  .card-lbl{font-family:'Inter',sans-serif;font-size:0.62rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold-s);margin-bottom:0.5rem}
+  .card-title{font-size:1.3rem;font-weight:500;margin-bottom:0.4rem}
+
+  .ex-btn{
+    display:inline-flex;align-items:center;gap:0.5rem;
+    font-family:'Inter',sans-serif;font-size:0.82rem;color:var(--gold);cursor:pointer;
+    margin-top:1.3rem;padding:0.6rem 1.1rem;border:1px solid rgba(201,168,76,0.25);
+    border-radius:5px;background:transparent;transition:all 0.3s;letter-spacing:0.04em;
+  }
+  .ex-btn:hover{background:rgba(201,168,76,0.08);border-color:var(--gold)}
+  .ex-btn .arr{transition:transform 0.3s;font-size:0.6rem}
+  .ex-btn.open .arr{transform:rotate(90deg)}
+  .ex{max-height:0;opacity:0;overflow:hidden;transition:max-height 1s cubic-bezier(0.16,1,0.3,1),opacity 0.6s ease 0.15s}
+  .ex.open{max-height:3000px;opacity:1}
+
+  .cta{
+    display:inline-block;font-family:'Inter',sans-serif;font-size:0.85rem;font-weight:500;
+    letter-spacing:0.1em;color:var(--deep);background:var(--gold);padding:1rem 2.8rem;
+    border-radius:6px;text-decoration:none;transition:all 0.3s;
+  }
+  .cta:hover{background:var(--gold-s);transform:translateY(-2px);box-shadow:0 10px 40px rgba(201,168,76,0.2)}
+  .cta-out{
+    display:inline-block;font-family:'Inter',sans-serif;font-size:0.8rem;
+    color:var(--gold);border:1px solid rgba(201,168,76,0.3);padding:0.85rem 2rem;
+    border-radius:6px;text-decoration:none;transition:all 0.3s;letter-spacing:0.05em;
+  }
+  .cta-out:hover{background:rgba(201,168,76,0.08);border-color:var(--gold)}
+
+  .o-symbol{width:50px;height:50px;margin:0 auto}
+  .o-symbol circle{stroke:var(--gold);stroke-width:1.5;fill:none;stroke-dasharray:157;stroke-dashoffset:157;transition:stroke-dashoffset 2s ease}
+  .o-symbol.drawn circle{stroke-dashoffset:0}
+
+  .glow{position:fixed;border-radius:50%;filter:blur(160px);pointer-events:none;z-index:-1}
+  .g1{width:700px;height:700px;background:var(--gold);opacity:0.04;top:-300px;right:-300px;animation:d1 25s ease-in-out infinite}
+  .g2{width:500px;height:500px;background:#2a4a7a;opacity:0.05;bottom:-200px;left:-200px;animation:d2 30s ease-in-out infinite}
+  @keyframes d1{0%,100%{transform:translate(0,0)}50%{transform:translate(-100px,80px)}}
+  @keyframes d2{0%,100%{transform:translate(0,0)}50%{transform:translate(80px,-60px)}}
+
+  #prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(to right,var(--gold),var(--gold-s));z-index:100;width:0%;transition:width 0.08s linear}
+
+  .scroll-hint{
+    position:fixed;bottom:2.5rem;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+    opacity:0.4;transition:opacity 0.6s;pointer-events:none;z-index:50;
+  }
+  .scroll-hint span{font-family:'Inter',sans-serif;font-size:0.55rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--cream-f)}
+  .scroll-arrow{width:1px;height:28px;background:linear-gradient(to bottom,var(--cream-f),transparent);animation:sp 2s ease-in-out infinite}
+  @keyframes sp{0%,100%{opacity:0.3;transform:scaleY(1)}50%{opacity:0.8;transform:scaleY(1.3)}}
+
+  /* Banner */
+  .personal-banner{
+    position:fixed;top:0;left:0;right:0;z-index:180;
+    background:rgba(201,168,76,0.06);border-bottom:1px solid rgba(201,168,76,0.12);
+    padding:0.6rem 1.5rem;text-align:center;backdrop-filter:blur(12px);
+    font-family:'Inter',sans-serif;font-size:0.72rem;letter-spacing:0.08em;color:var(--gold-s);
+  }
+
+  @media(max-width:600px){
+    .s{padding:3rem 1.4rem}
+    .mega{font-size:2rem;line-height:1.25}
+    .lg{font-size:1.55rem;line-height:1.4}
+    .md{font-size:1.18rem;line-height:1.95}
+    .sm{font-size:1.08rem;line-height:1.95}
+    .gold-card{padding:1.8rem}
+    .card{padding:1.6rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+<div id="prog"></div>
+
+<div class="personal-banner">
+  Made for <strong style="color:var(--gold);font-weight:500">Dave Edmondson</strong>
+</div>
+
+<div class="scroll-hint" id="scrollHint">
+  <span>Scroll</span>
+  <div class="scroll-arrow"></div>
+</div>
+
+
+<!-- ═══════════════════════════
+     1 — THE SHOT
+     ═══════════════════════════ -->
+<div class="s">
+  <div class="s-inner center">
+    <div class="f">
+      <div class="lbl">For Dave Edmondson</div>
+      <div class="mega">
+        Remember the<br>Oosthuizen albatross?
+      </div>
+    </div>
+    <div class="f fd2" style="margin-top:2rem">
+      <div class="md" style="max-width:520px;margin:0 auto">
+        2012 Masters. That ball rolling across the green — and the feeling, before it dropped, that it was going in.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════
+     2 — WHAT THAT MOMENT WAS
+     ═══════════════════════════ -->
+<div class="s">
+  <div class="s-inner">
+    <div class="f">
+      <div class="md">
+        That feeling — knowing something is right before the result confirms it — isn't random. It has a structure. And it's the same structure you hear in church every Sunday.
+      </div>
+    </div>
+    <div class="f fd1">
+      <div class="md sp">
+        The strike was already perfect. The line was already right. All that was left was for reality to catch up with what you could already feel was true. That's not just sports intuition. That's the logic of the gospel showing up in everyday life — in connection, in moments that <em>land</em>, in the feeling that God is present.
+      </div>
+    </div>
+    <div class="f fd2">
+      <div class="md sp">
+        <strong>I've spent years mapping that logic.</strong> Here's what I've found.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════
+     3 — THE SHAPE (in his language)
+     ═══════════════════════════ -->
+<div class="s">
+  <div class="s-inner">
+    <div class="f">
+      <div class="lbl">The framework</div>
+      <div class="lg">The gospel has a structure. And that structure is more powerful than most people realize.</div>
+    </div>
+    <div class="f fd1">
+      <div class="md sp">
+        Not just as theology. As the <em>architecture of reality itself</em>. It moves in three beats — and as a Baptist, you already know them:
+      </div>
+    </div>
+    <div class="f fd2">
+      <div class="gold-card">
+        <div class="md">
+          <strong>First:</strong> In the beginning, God. Something is real. That's beat one — the ground. Every prayer, every act of worship, every tradition you've built your life around starts here. The foundation.
+        </div>
+        <div class="md sp">
+          <strong>Second:</strong> The Fall. Sin. Suffering. Christ on the cross. But here's what the gospel insists on — <em>it doesn't destroy the original</em>. The darkness arrives inside the territory of the light. Good Friday only exists because Easter Sunday was already coming.
+        </div>
+        <div class="md sp">
+          <strong>Third:</strong> The Resurrection. The original was never actually threatened. And what if that's not only something that happened two thousand years ago — but the permanent structure of how God made reality to work? Hope was never the opposite of despair. Despair was just hope wearing a mask it couldn't recognize. That's the gospel's claim. And I believe it's provable.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════
+     4 — THE GOLF METAPHOR
+     ═══════════════════════════ -->
+<div class="s">
+  <div class="s-inner">
+    <div class="f">
+      <div class="lg">Think about what golf actually <em>is</em>.</div>
+    </div>
+    <div class="f fd1">
+      <div class="md sp">
+        You set up. Everything is still. That's beat one — the ground, the tee, the quiet. Something is real.
+      </div>
+    </div>
+    <div class="f fd2">
+      <div class="md sp">
+        You swing. The ball is in the air. For a moment, you don't know. Doubt. Uncertainty. The ball could go anywhere. That's beat two — the opposite has arrived.
+      </div>
+    </div>
+    <div class="f fd3">
+      <div class="md sp">
+        And then it lands. And when the shot is <em>right</em> — really right — you knew before it landed. The swing told you. The feeling told you. The result just confirmed what your body already understood.
+      </div>
+    </div>
+    <div class="f fd4">
+      <div class="md sp" style="color:var(--gold);font-style:italic">
+        That's beat three. The original was never threatened. The shot was already there. You just had to trust the swing.
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════
+     5 — WHY I'M TELLING YOU
+     ═══════════════════════════ -->
+<div class="s">
+  <div class="s-inner">
+    <div class="f">
+      <div class="lbl">The personal dimension</div>
+      <div class="lg">This framework came from lived experience — not just study.</div>
+    </div>
+    <div class="f fd1">
+      <div class="md sp">
+        I live with OCD. I've been through psychiatric treatment. People told me the best I could hope for was <em>management</em>. Through writing, philosophy, and faith, I found that they were wrong — and that the structure of the gospel, Creation-Fall-Resurrection, also maps precisely onto the relationship between suffering and recovery.
+      </div>
+    </div>
+    <div class="f fd2">
+      <div class="md sp">
+        The framework explains why what you experience in church on Sunday morning actually works — why worship heals, why community matters, why the gospel isn't just a story but the structure of reality. This isn't abstract theory. It's been tested in the hardest laboratory I know: my own mind.
+      </div>
+    </div>
+    <div class="f fd3">
+      <div class="md sp">
+        <strong>Now I'm building it into something other people can access.</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════
+     6 — WHAT IT IS
+     ═══════════════════════════ -->
+<div class="s">
+  <div class="s-inner">
+    <div class="f">
+      <div class="lbl">The Eden Project</div>
+      <div class="lg">A book. A community. A mission.</div>
+      <div class="divider"></div>
+    </div>
+    <div class="f fd1">
+      <div class="card">
+        <div class="card-lbl">The Book</div>
+        <div class="card-title">The Book of Daniel 2</div>
+        <div class="sm">A ~600-page work weaving philosophy, theology, memoir, and cultural criticism into a unified argument that the world can be better than it is — and that the blueprint has been sitting inside the gospel all along. Not a sermon. A thesis.</div>
+      </div>
+    </div>
+    <div class="f fd2">
+      <div class="card">
+        <div class="card-lbl">The Community</div>
+        <div class="card-title">A place for the conversation</div>
+        <div class="sm">A website, a writing archive, and a gathering point for people who believe the world can be better and want to do something about it.</div>
+      </div>
+    </div>
+    <div class="f fd3">
+      <div class="card">
+        <div class="card-lbl">The Mission</div>
+        <div class="card-title">Psychedelic Life Design</div>
+        <div class="sm">One-on-one consulting — not therapy, not coaching — a guided experience that uses philosophical axioms and personal conversation to help someone see their life from a completely new angle. The "psychedelic" part isn't about drugs. It's about the shift. The eureka moment. The Oosthuizen albatross.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════
+     7 — THE ASK
+     ═══════════════════════════ -->
+<div class="s">
+  <div class="s-inner center">
+    <div class="f">
+      <div class="lbl">The ask</div>
+      <div class="lg">I'm raising <em>$10,000</em> to make this real.</div>
+    </div>
+    <div class="f fd1">
+      <div class="md sp" style="max-width:520px;margin:0 auto">
+        Editing. Publishing. Website. Outreach. That's where every dollar goes. Not a startup pitch. Not asking for equity. Just the breathing room to finish what I've started.
+      </div>
+    </div>
+    <div class="f fd2">
+      <button class="ex-btn" onclick="toggle(this,'exBudget')">
+        See the full breakdown <span class="arr">→</span>
+      </button>
+      <div class="ex" id="exBudget">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem">
+          <div class="card" style="text-align:center">
+            <div class="card-lbl">$2,000 – $4,000</div>
+            <div class="card-title">Website</div>
+          </div>
+          <div class="card" style="text-align:center">
+            <div class="card-lbl">$2,500 – $4,000</div>
+            <div class="card-title">Professional Editing</div>
+          </div>
+          <div class="card" style="text-align:center">
+            <div class="card-lbl">$800 – $1,500</div>
+            <div class="card-title">Cover Design</div>
+          </div>
+          <div class="card" style="text-align:center">
+            <div class="card-lbl">$1,500 – $3,000</div>
+            <div class="card-title">Outreach</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="f fd3">
+      <div class="sp-lg">
+        <a href="https://ko-fi.com/danieledmondson" target="_blank" class="cta">Support on Ko-fi</a>
+      </div>
+      <div class="sp">
+        <a href="https://rdanieledmondson.gumroad.com/l/gtsbf" target="_blank" class="cta-out">Get the Introduction on Gumroad</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════
+     8 — THE CLOSE
+     ═══════════════════════════ -->
+<div class="s s-short">
+  <div class="s-inner center">
+    <div class="f">
+      <div class="md" style="color:var(--cream-d);max-width:480px;margin:0 auto">
+        The people who live this out best don't usually write books about it. They just show up — for their families, their churches, their communities.
+      </div>
+      <div class="md sp" style="color:var(--cream);max-width:480px;margin:0 auto">
+        I'm writing the book. And I'd be honored to have your support.
+      </div>
+    </div>
+    <div class="f fd2">
+      <div class="divider" style="margin:2.5rem auto"></div>
+      <div class="o-symbol" id="oClose">
+        <svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="23"/></svg>
+      </div>
+      <div class="lg" style="margin-top:1.5rem;font-style:italic;color:var(--cream-d)">
+        "To the God in us all."
+      </div>
+      <div style="margin-top:2rem">
+        <div class="lbl" style="margin-bottom:0.3rem">R. Daniel Edmondson</div>
+        <div class="lg gold" style="font-size:clamp(1.2rem,3vw,1.6rem)">The Eden Project</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="padding:2.5rem 2rem 4rem;text-align:center;border-top:1px solid rgba(245,240,232,0.04)">
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem">
+    <a href="https://ko-fi.com/danieledmondson" target="_blank" class="cta-out">Ko-fi</a>
+    <a href="https://rdanieledmondson.gumroad.com/l/gtsbf" target="_blank" class="cta-out">Gumroad</a>
+    <a href="https://daniel-edmondson.github.io/The-Eden-Project/" class="cta-out">The Eden Project</a>
+  </div>
+  <div style="font-family:'Inter',sans-serif;font-size:0.65rem;letter-spacing:0.08em;color:var(--cream-f)">
+    The Eden Project &middot; R. Daniel Edmondson &middot; 2026
+  </div>
+</div>
+
+
+<script>
+  const fades=document.querySelectorAll('.f');
+  const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v')})},{threshold:0.1,rootMargin:'0px 0px -30px 0px'});
+  fades.forEach(f=>obs.observe(f));
+
+  const oObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('drawn')})},{threshold:0.5});
+  const oEl=document.getElementById('oClose');
+  if(oEl)oObs.observe(oEl);
+
+  window.addEventListener('scroll',()=>{
+    const pct=(window.scrollY/(document.documentElement.scrollHeight-window.innerHeight))*100;
+    document.getElementById('prog').style.width=pct+'%';
+    if(window.scrollY>80)document.getElementById('scrollHint').style.opacity='0';
+  });
+
+  function toggle(btn,id){
+    const el=document.getElementById(id);
+    btn.classList.toggle('open');
+    el.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
